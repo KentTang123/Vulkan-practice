@@ -1,14 +1,15 @@
 cmake_minimum_required(VERSION 3.15)
 
 project(VulkanPractice)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(VULKAN_INCLUDE_DIR "$ENV{VULKAN_SDK}/include")
 set(VULKAN_LIBRARY_DIR "$ENV{VULKAN_SDK}/Lib")
 
-file(GLOB SOURCES "src/*.cpp")
+message(STATUS "Configuring VulkanPractice sources")
+add_subdirectory(src)
 
-add_executable(VulkanPractice ${SOURCES})
+add_executable(VulkanPractice ${VULKAN_PRACTICE_SOURCES})
 
 add_library(imgui STATIC 
   "ext/imgui/imgui_demo.cpp"
